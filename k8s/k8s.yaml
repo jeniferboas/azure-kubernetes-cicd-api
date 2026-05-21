@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-profissional-deployment
+  labels:
+    app: api-profissional
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api-profissional
+  template:
+    metadata:
+      labels:
+        app: api-profissional
+    spec:
+      containers:
+      - name: api-node
+        image: projetok8sjenifer.azurecr.io/api-profissional-node:25
+        ports:
+        - containerPort: 3000
+      imagePullSecrets:
+      - name: acr-secret   
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-profissional-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: api-profissional
+  ports:
+    - protocol: TCP
+      port: 3000
+      targetPort: 3000
